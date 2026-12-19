@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>名古屋ROCK会 青春時代に衝撃を受けた曲(そのときリリース) - 私が衝撃を受けた頃の世の中</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --sub-text: #4b5563;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --age-bg: #ecfdf5;
+      --age-text: #047857;
+      --tag-bg: #fef3c7;
+      --tag-text: #92400e;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 18px;
+      padding: 4px 2px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 0 0 8px;
+      color: #111827;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--sub-text);
+      margin: 0 0 14px;
+      text-align: center;
+    }
+
+    .birth-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .birth-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 10px;
+      font-size: 16px; /* iOS Safariズーム防止 */
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .birth-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-ok {
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+
+    .btn-ok:active {
+      opacity: 0.8;
+    }
+
+    .btn-reset {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--sub-text);
+      background: var(--card-bg);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .btn-reset:active {
+      background: #e5e7eb;
+    }
+
+    details.year-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    summary.year-header {
+      list-style: none;
+      padding: 16px 18px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--card-bg);
+    }
+
+    summary.year-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .year-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+    }
+
+    .wareki {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .age-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--age-text);
+      background: var(--age-bg);
+      border: 1px solid #a7f3d0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .age-badge:empty {
+      display: none;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.22s ease;
+      color: var(--sub-text);
+      flex-shrink: 0;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    details[open] summary.year-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .year-body {
+      padding: 16px 18px 20px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .section-title.buzzword-title {
+      margin-top: 22px;
+      border-left-color: #d97706;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 12px;
+      border-left: 2px solid #dbeafe;
+    }
+
+    .timeline li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timeline li:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #93c5fd;
+    }
+
+    .event-head {
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 3px;
+      font-size: 0.96rem;
+    }
+
+    .event-date {
+      color: var(--accent);
+      font-size: 0.86rem;
+      margin-right: 4px;
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      color: var(--sub-text);
+      margin: 0;
+    }
+
+    .buzzwords {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .buzzwords li {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .word-badge {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--tag-text);
+      background: var(--tag-bg);
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .word-desc {
+      font-size: 0.89rem;
+      color: var(--sub-text);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        青春時代に衝撃を受けた曲(そのときリリース)<br />
+        私が衝撃を受けた頃の世の中<br />
+        名古屋ROCK会 2026-12-19
+      </h1>
+      <p class="subtitle">年をタップすると詳細が開閉します</p>
+      <div class="birth-form">
+        <input
+          type="text"
+          id="birthYearInput"
+          class="birth-input"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="西暦で生まれ年を入力してね"
+        />
+        <button type="button" class="btn-ok" onclick="updateAges()">OK</button>
+        <button type="button" class="btn-reset" onclick="resetAges()">リセット</button>
+      </div>
+    </header>
+
+    <!-- 1982年 -->
+    <details class="year-card" data-year="1982">
+      <summary class="year-header">
+        <span class="year-title">
+          1982年
+          <span class="wareki">昭和57年</span>
+          <span class="age-badge"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="year-body">
+        <h2 class="section-title">日本の主な出来事</h2>
+        <ul class="timeline">
+          <li>
+            <div class="event-head"><span class="event-date">2月8日</span>ホテルニュージャパン火災</div>
+            <p class="event-desc">東京・永田町のホテルで大規模火災が発生し、33人が死亡。スプリンクラー未設置などの杜撰な管理体制が社会問題化した。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">2月9日</span>日本航空350便墜落事故</div>
+            <p class="event-desc">福岡発羽田行きのDC-8型機が羽田空港手前の東京湾に墜落（24人死亡）。機長による意図的なエンジンの逆噴射操作が原因と判明した。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">4月1日</span>500円硬貨の発行開始</div>
+            <p class="event-desc">それまでの岩倉具視の500円紙幣に代わり、初代となる500円白銅貨が発行された。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">6月22日</span>IBM産業スパイ事件</div>
+            <p class="event-desc">日立製作所や三菱電機の社員らがIBMのコンピューター機密情報を不正入手しようとした容疑で、FBIのおとり捜査により逮捕された。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">6月23日</span>東北新幹線が開業</div>
+            <p class="event-desc">大宮駅〜盛岡駅間が暫定開業。上野〜大宮間は「新幹線リレー号」が連絡した。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">7月23日</span>長崎大水害</div>
+            <p class="event-desc">長崎市を中心に集中豪雨が発生し、死者・行方不明者299人を出す甚大な被害となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">7月</span>歴史教科書問題</div>
+            <p class="event-desc">高校の歴史教科書の検定内容をめぐり、中国や韓国から外交上の抗議が相次いだ。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">9月22日</span>三越社長解任事件</div>
+            <p class="event-desc">古代ペルシア秘宝展の贋作騒動や公私混同問題を受け、取締役会で岡田茂社長が解任された。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">10月1日</span>世界初のCDプレーヤー・CDソフト発売</div>
+            <p class="event-desc">ソニー（CDP-101）などから市販初のCDプレーヤーとソフトが発売され、レコードからCDへの転換点となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">10月4日</span>『森田一義アワー 笑っていいとも！』放送開始</div>
+            <p class="event-desc">フジテレビ系でタモリ司会の昼の生放送バラエティ番組がスタート。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">11月15日</span>上越新幹線が開業</div>
+            <p class="event-desc">大宮駅〜新潟駅間が開業。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">11月27日</span>第1次中曽根康弘内閣発足</div>
+            <p class="event-desc">鈴木善幸首相の退陣を受け、中曽根康弘が第71代内閣総理大臣に就任。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">12月23日</span>テレホンカードの運用開始</div>
+            <p class="event-desc">電電公社（現NTT）が磁気式テレホンカードと対応する緑色の公衆電話のサービスを開始。</p>
+          </li>
+        </ul>
+
+        <h2 class="section-title buzzword-title">1982年の主な流行語</h2>
+        <ul class="buzzwords">
+          <li>
+            <span class="word-badge">逆噴射</span>
+            <p class="word-desc">日航機墜落事故の報道から広まり、常識外れの行動や突発的な乱心を指す言葉として定着。</p>
+          </li>
+          <li>
+            <span class="word-badge">ルンルン（ルンルン気分）</span>
+            <p class="word-desc">アニメ『花の子ルンルン』やエッセイ『ルンルンを買っておうちに帰ろう』から、ウキウキした気分を表す言葉として大流行。</p>
+          </li>
+          <li>
+            <span class="word-badge">ネクラ・ネアカ</span>
+            <p class="word-desc">タモリらがテレビで広めた、「根が暗い」「根が明るい」の略語。</p>
+          </li>
+          <li>
+            <span class="word-badge">なぜだ！</span>
+            <p class="word-desc">三越の岡田茂社長が取締役会で解任を突きつけられた際に発したとされる言葉。</p>
+          </li>
+          <li>
+            <span class="word-badge">カ・イ・カ・ン</span>
+            <p class="word-desc">映画『セーラー服と機関銃』（1981年末公開）で薬師丸ひろ子が放ったセリフが年間を通じて流行。</p>
+          </li>
+          <li>
+            <span class="word-badge">三語族</span>
+            <p class="word-desc">「ウッソー」「ホントー」「カワイイー」の3語だけで会話を成立させる若い女性を指した言葉。</p>
+          </li>
+          <li>
+            <span class="word-badge">ほとんどビョーキ</span>
+            <p class="word-desc">片岡鶴太郎らがバラエティ番組で使い広まったフレーズ。</p>
+          </li>
+          <li>
+            <span class="word-badge">森林浴</span>
+            <p class="word-desc">林野庁が提唱し、健康ブームとともに定着した造語。</p>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 1983年 -->
+    <details class="year-card" data-year="1983">
+      <summary class="year-header">
+        <span class="year-title">
+          1983年
+          <span class="wareki">昭和58年</span>
+          <span class="age-badge"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="year-body">
+        <h2 class="section-title">日本の主な出来事</h2>
+        <ul class="timeline">
+          <li>
+            <div class="event-head"><span class="event-date">2月9日</span>青函トンネル先進導坑が貫通</div>
+            <p class="event-desc">本州と北海道を結ぶ海底トンネル工事の大きな節目となり、開通へ向けた機運が高まった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">4月10日</span>東京ディズニーランドが開園</div>
+            <p class="event-desc">千葉県浦安市に日本初のディズニーテーマパークがオープン。来場者数が社会現象となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">5月26日</span>日本海中部地震が発生</div>
+            <p class="event-desc">秋田県沖を震源とするマグニチュード7.7の地震が発生し、津波などで104人が死亡・行方不明となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">7月15日</span>ファミリーコンピュータ（ファミコン）発売</div>
+            <p class="event-desc">任天堂が家庭用ゲーム機を発売。後のゲーム産業とカルチャーを大きく塗り替えた。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">7月</span>『おしん』ブームが本格化</div>
+            <p class="event-desc">4月放送開始のNHK連続テレビ小説が平均視聴率50%超を記録し、社会現象となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">9月1日</span>大韓航空機撃墜事件</div>
+            <p class="event-desc">サハリン沖でソ連軍戦闘機に撃墜され、日本人乗客を含む全員が死亡。航空安全や冷戦の緊張がクローズアップされた。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">10月12日</span>ロッキード事件丸紅ルート判決</div>
+            <p class="event-desc">東京地裁が田中角栄元首相に懲役4年・追徴金5億円の実刑判決を言い渡した。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">11月</span>『積木くずし』など家庭内暴力・教育問題が注目</div>
+            <p class="event-desc">穂積隆信の手記を原作としたドラマが高視聴率を獲得し、非行や家庭問題への関心が高まった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">12月18日</span>第37回衆議院議員総選挙（ロッキード選挙・田中判決選挙）</div>
+            <p class="event-desc">自民党が過半数を割り込む苦戦となり、新自由クラブとの連立（第2次中曽根内閣発足へ）につながった。</p>
+          </li>
+        </ul>
+
+        <h2 class="section-title buzzword-title">1983年の主な流行語</h2>
+        <ul class="buzzwords">
+          <li>
+            <span class="word-badge">おしん</span>
+            <p class="word-desc">朝ドラの主人公名から転じ、辛抱強さや逆境に耐える姿勢を表す言葉に。</p>
+          </li>
+          <li>
+            <span class="word-badge">フィーバー</span>
+            <p class="word-desc">ディズニーランドやプロ野球・スポーツの熱狂を指す定番フレーズとして定着。</p>
+          </li>
+          <li>
+            <span class="word-badge">団塊の世代</span>
+            <p class="word-desc">戦後ベビーブーム世代の消費・ライフスタイルを語る文脈で多用された。</p>
+          </li>
+          <li>
+            <span class="word-badge">〜っす</span>
+            <p class="word-desc">若者言葉・体育会系口調として日常会話やメディアで広がった。</p>
+          </li>
+          <li>
+            <span class="word-badge">すれ違い</span>
+            <p class="word-desc">ドラマや歌謡曲の文脈と重なり、恋愛・人間関係の描写でよく使われた。</p>
+          </li>
+          <li>
+            <span class="word-badge">ニュートーキョー／ネオ〜</span>
+            <p class="word-desc">都市開発やカルチャーの文脈で「新しさ」を冠する表現が増えた。</p>
+          </li>
+          <li>
+            <span class="word-badge">ガイジン</span>
+            <p class="word-desc">外国人タレントやプロ野球助っ人に関する報道で目立った語彙。</p>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 1984年 -->
+    <details class="year-card" data-year="1984">
+      <summary class="year-header">
+        <span class="year-title">
+          1984年
+          <span class="wareki">昭和59年</span>
+          <span class="age-badge"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+      <div class="year-body">
+        <h2 class="section-title">日本の主な出来事</h2>
+        <ul class="timeline">
+          <li>
+            <div class="event-head"><span class="event-date">2月12日</span>植村直己がマッキンリーで消息を絶つ</div>
+            <p class="event-desc">冒険家の植村直己が世界初の北米最高峰マッキンリー（現デナリ）冬季単独登頂に成功した直後、下山中に連絡を絶った。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">3月18日</span>グリコ・森永事件が発生</div>
+            <p class="event-desc">江崎グリコ社長の誘拐事件を皮切りに、「かい人21面相」を名乗る犯行グループによる企業への脅迫・青酸入り菓子混入事件へと発展し、日本中を震撼させた。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">7月</span>コアラの初来日（10月公開）</div>
+            <p class="event-desc">オーストラリアから多摩動物公園・東山動植物園などにコアラが贈呈され、一大コアラブームが巻き起こった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">8月</span>ロサンゼルスオリンピックで日本勢が活躍</div>
+            <p class="event-desc">柔道無差別級の山下泰裕、体操の具志堅幸司らが金メダルを獲得。日本のメダル獲得数は計32個となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">9月6日</span>韓国の全斗煥大統領が初来日</div>
+            <p class="event-desc">韓国の国家元首として史上初の公式来日。昭和天皇との会見などで日韓関係の歴史的節目となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">9月14日</span>長野県西部地震が発生</div>
+            <p class="event-desc">長野県王滝村付近を震源とするマグニチュード6.8の地震が発生。御嶽山の山体崩壊（伝上崩れ）による大規模な土石流などで29人が死亡・行方不明となった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">11月1日</span>新紙幣（一万円・五千円・千円）が発行開始</div>
+            <p class="event-desc">肖像が変更され、一万円札は福沢諭吉、五千円札は新渡戸稲造、千円札は夏目漱石のデザインに切り替わった。</p>
+          </li>
+          <li>
+            <div class="event-head"><span class="event-date">11月16日</span>世田谷ケーブル火災が発生</div>
+            <p class="event-desc">東京都世田谷区の電話局地下の通信ケーブル火災により、電話回線や銀行のオンラインシステムが数日間麻痺し、高度情報化社会の脆さが浮き彫りになった。</p>
+          </li>
+        </ul>
+
+        <h2 class="section-title buzzword-title">1984年の主な流行語</h2>
+        <ul class="buzzwords">
+          <li>
+            <span class="word-badge">オシンドローム</span>
+            <p class="word-desc">前年の朝ドラ『おしん』のブームが海外にも波及した現象や、社会現象を指す言葉（第1回新語・流行語大賞の流行語部門・金賞）。</p>
+          </li>
+          <li>
+            <span class="word-badge">まるきん・まるび</span>
+            <p class="word-desc">渡辺和博の著書『金魂巻（キンコンカン）』から生まれた、金持ち（㊎）と貧乏人（㊐）を分類する言葉（新語部門・金賞）。</p>
+          </li>
+          <li>
+            <span class="word-badge">くれない族</span>
+            <p class="word-desc">「夫が構ってくれない」「理解してくれない」と不満を抱える主婦層を指した言葉。</p>
+          </li>
+          <li>
+            <span class="word-badge">疑惑の銃弾</span>
+            <p class="word-desc">『週刊文春』の連載記事「ロス疑惑」のタイトルから広まったフレーズ。</p>
+          </li>
+          <li>
+            <span class="word-badge">教官！</span>
+            <p class="word-desc">ドラマ『スチュワーデス物語』で堀ちえみが連発したセリフ。</p>
+          </li>
+          <li>
+            <span class="word-badge">金妻（キンツマ）</span>
+            <p class="word-desc">ドラマ『金曜日の妻たちへ』の略称。不倫や都市型ライフスタイルの象徴として話題になった。</p>
+          </li>
+          <li>
+            <span class="word-badge">エリマキトカゲ</span>
+            <p class="word-desc">自動車のCMに登場し、二本足で走るユーモラスな姿が大人気となった。</p>
+          </li>
+          <li>
+            <span class="word-badge">かい人21面相</span>
+            <p class="word-desc">グリコ・森永事件の犯行グループが名乗った名称。</p>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const inputEl = document.getElementById('birthYearInput');
+
+    function updateAges() {
+      const raw = inputEl.value.trim().replace(/[０-９]/g, s =>
+        String.fromCharCode(s.charCodeAt(0) - 0xFEE0)
+      );
+      const birthYear = parseInt(raw, 10);
+
+      document.querySelectorAll('details.year-card').forEach(card => {
+        const eventYear = parseInt(card.dataset.year, 10);
+        const badge = card.querySelector('.age-badge');
+
+        if (!isNaN(birthYear) && raw.length === 4) {
+          const age = eventYear - birthYear;
+          if (age < 0) {
+            badge.textContent = '生まれる前';
+          } else {
+            badge.textContent = `あなたは${age}歳`;
+          }
+        } else {
+          badge.textContent = '';
+        }
+      });
+    }
+
+    function resetAges() {
+      inputEl.value = '';
+      document.querySelectorAll('.age-badge').forEach(badge => {
+        badge.textContent = '';
+      });
+    }
+
+    inputEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        updateAges();
+        inputEl.blur();
+      }
+    });
+  </script>
+</body>
+</html>
